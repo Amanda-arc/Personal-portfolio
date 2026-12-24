@@ -1,6 +1,12 @@
-// Opening title (its words rise one after another) and one fade per section while scrolling.
+// Opening of the page, one quiet fade while scrolling, and the home picture that drifts with the pointer.
+const root = document.documentElement;
+const lead = document.querySelector(".hero .window img, .bio .arch img");
+const pause = new Promise((done) => setTimeout(done, 700));
+Promise.race([Promise.all([document.fonts.ready, lead?.decode().catch(() => {})]), pause]).then(() =>
+  requestAnimationFrame(() => root.classList.add("ready")),
+);
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const zh = document.documentElement.lang.startsWith("zh");
+  const zh = root.lang.startsWith("zh");
   for (const h1 of document.querySelectorAll("h1")) {
     const walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
     const texts = [];
@@ -34,9 +40,32 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     },
     { rootMargin: "0px 0px -8% 0px" },
   );
-  for (const part of document.querySelectorAll(".part, .sections + .cols, .upnext, .every"))
+  const parts = ".part > h2, .part > h3, .prose, .making, figure, .cards, .table, .share, .legend, .fields li, .teaser > *, .upnext, .every";
+  for (const part of document.querySelectorAll(parts))
     if (part.getBoundingClientRect().top > innerHeight) {
-      part.classList.add("wait");
+      part.classList.add("fade", "wait");
       seen.observe(part);
     }
+
+  const picture = document.querySelector(".home .hero .window img");
+  if (picture) {
+    let [x, y, toX, toY, running] = [0, 0, 0, 0, false];
+    const drift = () => {
+      x += (toX - x) * 0.06;
+      y += (toY - y) * 0.06;
+      picture.style.setProperty("--mx", x.toFixed(4));
+      picture.style.setProperty("--my", y.toFixed(4));
+      running = Math.abs(toX - x) + Math.abs(toY - y) > 0.002;
+      if (running) requestAnimationFrame(drift);
+    };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      toX = (e.clientX / innerWidth) * 2 - 1;
+      toY = (e.clientY / innerHeight) * 2 - 1;
+      if (!running) {
+        running = true;
+        requestAnimationFrame(drift);
+      }
+    });
+  }
 }

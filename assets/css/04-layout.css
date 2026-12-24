@@ -132,8 +132,7 @@ h2 + .grid {
 .card:hover .pic > * {
   transform: scale(1.03);
 }
-.card:hover h3,
-.fields a:hover h3 {
+.card:hover h3 {
   color: var(--terra);
 }
 .card p {

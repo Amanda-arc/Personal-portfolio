@@ -1,87 +1,107 @@
-/* Home page: fields of work, full-height layout */
-.fields {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: 36px;
-  display: grid;
-}
-.fields a {
-  border-top: 1px solid var(--ink);
-  height: 100%;
-  padding-top: 20px;
-  text-decoration: none;
-  display: block;
-}
-.fields p {
-  margin-top: 10px;
-}
-.home {
-  flex-direction: column;
-  height: 100dvh;
-  min-height: 560px;
-  display: flex;
-}
-.home main {
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-}
+/* Home page: opening, fields of work, short introduction */
 .home .hero {
-  background: linear-gradient(90deg, var(--ivory) 80%, var(--sand) 80%);
-  flex: 1;
   align-items: stretch;
-  min-height: 0;
+  height: calc(100dvh - var(--head) - 150px);
+  min-height: 480px;
 }
 .home .window {
-  width: auto;
   height: auto;
-  min-height: 0;
-  margin-top: 28px;
+  margin: 28px 14% 0 0;
   position: relative;
 }
-.home .window > * {
-  width: 100%;
+.home .window img {
   position: absolute;
   inset: 0;
 }
-.home main > .band {
-  padding-block: 26px 32px;
+
+/* Three arches standing on the lower edge of the sand band */
+.fields.band {
+  padding-bottom: 0;
 }
-.home h2 {
-  font-size: 20px;
+.fields h2 {
+  font-size: clamp(28px, 4vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
-.home .fields {
-  margin-top: 12px;
+.fields ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px clamp(24px, 4vw, 56px);
+  margin-top: clamp(28px, 3.4vw, 48px);
 }
-.home .fields a {
-  border-top: 4px solid var(--terra);
-  background: var(--tile);
-  padding: 14px 18px 16px;
-  transition:
-    background 0.2s,
-    color 0.2s;
+.fields a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
 }
-.home .fields h3 {
+.fields h3 {
+  display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-weight: 500;
-  display: flex;
+  border-top: 1px solid var(--terra);
+  padding-top: 16px;
+  font-size: 21px;
 }
-.home .fields h3:after {
+.fields h3::after {
   content: "→";
   color: var(--terra);
 }
-.home .fields p {
-  margin-top: 4px;
-  font-size: 15px;
-  line-height: 1.55;
+.fields p {
+  margin: 6px 0 32px;
+  color: #5b4e41;
 }
-.home .fields a:is(:hover, :focus-visible) {
-  background: var(--terra);
-  color: #fff;
+.fields .arch {
+  aspect-ratio: 4/4.4;
+  margin-top: auto;
 }
-.home .fields a:is(:hover, :focus-visible) h3,
-.home .fields a:is(:hover, :focus-visible) h3:after {
-  color: inherit;
+.fields img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px clamp(32px, 6vw, 96px);
+  padding-block: clamp(56px, 8vw, 112px);
+}
+.teaser .button {
+  margin-top: 28px;
+}
+
+@media (width<=760px) {
+  .home .hero {
+    height: auto;
+    min-height: 0;
+  }
+  .home .window {
+    aspect-ratio: 4/4.4;
+    margin: 20px 16% 0;
+  }
+  .fields ul,
+  .teaser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fields ul {
+    gap: 0;
+  }
+  .fields a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34%;
+    column-gap: 20px;
+    border-top: 1px solid var(--terra);
+  }
+  .fields h3 {
+    border: 0;
+  }
+  .fields p {
+    margin-bottom: 24px;
+  }
+  .fields .arch {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: end;
+    margin-top: 20px;
+  }
 }

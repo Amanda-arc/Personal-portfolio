@@ -23,7 +23,6 @@
     <script defer="" src="../assets/js/viewer.js"></script>
     <link href="../assets/css/11-portfolio.css" rel="stylesheet" />
     <link href="../assets/css/12-motion.css" rel="stylesheet" />
-    <script src="../assets/js/transition.js"></script>
     <script defer="" src="../assets/js/motion.js"></script>
     <script src="../assets/js/menu.js"></script>
   </head>
@@ -52,49 +51,78 @@
       </nav>
     </header>
     <main id="main">
-      <div class="first">
-        <section class="hero">
-          <div class="words">
-            <h1>建築、<br /><em>材料與記憶</em></h1>
-            <p>探索空間、工藝與建成環境敘事的建築師。</p>
-            <a class="button" href="projects/index.html">查看所有作品</a>
-          </div>
-          <div class="arch window">
-            <img
-              alt="透過混凝土門框望向庭院的插圖，有樹木與赤陶色牆面"
-              decoding="async"
-              height="966"
-              loading="eager"
-              src="../assets/img/home/hero.webp"
-              width="700"
-            />
-          </div>
-        </section>
-        <section class="band">
-          <h2>專業領域</h2>
-          <ul class="fields">
-            <li>
-              <a href="projects/index.html#architecture"
-                ><h3>建築設計</h3>
-                <p>施工圖說、都市設計審議報告與專案協調。</p></a
-              >
-            </li>
-            <li>
-              <a href="projects/index.html#conservation"
-                ><h3>文化資產保存</h3>
-                <p>現場測繪、點雲掃描、劣化圖繪製與適應性再利用。</p></a
-              >
-            </li>
-            <li>
-              <a href="projects/index.html#model-making"
-                ><h3>模型製作</h3>
-                <p>以木材、卡紙與灰紙板製作的研究、表現與都市模型。</p></a
-              >
-            </li>
-          </ul>
-        </section>
-      </div>
+      <section class="hero">
+        <div class="words">
+          <h1>建築、<br /><em>材料與記憶</em></h1>
+          <p>探索空間、工藝與建成環境敘事的建築師。</p>
+          <a class="button" href="projects/index.html">查看所有作品</a>
+        </div>
+        <div class="arch window">
+          <img
+            alt="透過混凝土門框望向庭院的插圖，有樹木與赤陶色牆面"
+            decoding="async"
+            height="966"
+            loading="eager"
+            src="../assets/img/home/hero.webp"
+            width="700"
+          />
+        </div>
+      </section>
+      <section class="band sand fields">
+        <h2>專業領域</h2>
+        <ul>
+          <li>
+            <a href="projects/index.html#architecture">
+              <h3>建築設計</h3>
+              <p>施工圖說、都市設計審議報告與專案協調。</p>
+              <div class="arch">
+                <img alt="" decoding="async" height="897" loading="lazy" src="../assets/img/communitas/cover.webp" width="700" />
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="projects/index.html#conservation">
+              <h3>文化資產保存</h3>
+              <p>現場測繪、點雲掃描、劣化圖繪製與適應性再利用。</p>
+              <div class="arch">
+                <img alt="" decoding="async" height="832" loading="lazy" src="../assets/img/melegnano-castle/cover-700.webp" width="700" />
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="projects/index.html#model-making">
+              <h3>模型製作</h3>
+              <p>以木材、卡紙與灰紙板製作的研究、表現與都市模型。</p>
+              <div class="arch">
+                <img alt="" decoding="async" height="935" loading="lazy" src="../assets/img/academic-models/sharing-front.webp" width="1400" />
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="band teaser">
+        <p class="big">我是居住於米蘭的建築師，曾在台灣、奧地利與義大利受訓。</p>
+        <div>
+          <p>
+            我相信每棟建築都承載著故事：關於建造它、居住其中，以及隨時間改變它的人。對我而言，建築空間是這些故事的容器，而我的角色是讓故事浮現的敘事者。
+          </p>
+          <a class="button" href="about/index.html">關於</a>
+        </div>
+      </section>
     </main>
+    <footer class="band foot">
+      <div>
+        <p class="ask">來信聯絡</p>
+        <p class="address"><a href="mailto:aty084@gmail.com">aty084@gmail.com</a></p>
+      </div>
+      <ul>
+        <li><a href="../zh/projects/index.html">作品</a></li>
+        <li><a href="../zh/about/index.html">關於</a></li>
+        <li><a href="../zh/contact/index.html">聯絡</a></li>
+        <li><a href="https://www.linkedin.com/in/shuhsuan-arch/">LinkedIn</a></li>
+      </ul>
+      <p class="note">張書瑄，現居義大利米蘭</p>
+    </footer>
     <dialog aria-label="放大" class="viewer">
       <button data-close="" type="button">關閉</button>
       <div class="stage"><img alt="" /></div>

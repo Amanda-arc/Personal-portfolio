@@ -6,7 +6,11 @@ function initPage(hash) {
   const cards = [...document.querySelectorAll("[data-category]")];
   const grid = document.querySelector(".mosaic");
   const state = { category: "", nature: "", view: "pictures" };
-  cards.forEach((c, i) => (c.style.viewTransitionName = "card-" + i));
+  // Cards move to their new places. They have names only meanwhile, so that page changes ignore them.
+  const names = (on) => {
+    document.documentElement.classList.toggle("filtering", on);
+    cards.forEach((c, i) => (c.style.viewTransitionName = on ? "card-" + i : ""));
+  };
   const draw = () => {
     for (const b of box.querySelectorAll("button"))
       b.setAttribute(
@@ -29,8 +33,10 @@ function initPage(hash) {
     if (!b) return;
     if (b.dataset.view) state.view = b.dataset.view;
     else state[b.dataset.key] = b.dataset.value;
-    if (document.startViewTransition && !still.matches) document.startViewTransition(draw);
-    else draw();
+    if (!document.startViewTransition || still.matches) return draw();
+    names(true);
+    const change = document.startViewTransition(draw);
+    change.finished.finally(() => names(false));
   });
   if (box.querySelector(`[data-key=category][data-value="${CSS.escape(hash)}"]`)) state.category = hash;
   draw();

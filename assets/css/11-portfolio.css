@@ -1,4 +1,4 @@
-/* Home height, contact page, project mosaic, project pages, project-to-project navigation, viewer, footer, phone menu */
+/* Contact page, project mosaic, project pages, project-to-project navigation, viewer, footer, phone menu */
 :root {
   --head: 73px;
   --side: max(20px, 5vw, 50vw - 640px);
@@ -15,25 +15,6 @@ html {
   .jump .label {
     display: none;
   }
-}
-
-/* Home */
-.home {
-  display: block;
-  height: auto;
-  min-height: 0;
-}
-.home main {
-  display: block;
-}
-.first {
-  display: flex;
-  flex-direction: column;
-  height: calc(100dvh - var(--head));
-  min-height: 560px;
-}
-.home .first > .band {
-  padding-block: 26px 32px;
 }
 
 /* Contact */
@@ -70,7 +51,11 @@ html {
   margin-top: 40px;
 }
 .reach dl > div {
-  display: block;
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1fr);
+  align-content: start;
+  align-items: baseline;
+  gap: 4px 16px;
   padding: 24px 0 32px;
   position: relative;
 }
@@ -84,7 +69,14 @@ html {
 .reach dl > div {
   border: 0;
 }
+.reach dt {
+  grid-column: 1;
+}
+.reach dt:only-of-type {
+  grid-row: 1 / span 3;
+}
 .reach dd {
+  grid-column: 2;
   font-size: 17px;
 }
 .reach .large {
@@ -464,14 +456,12 @@ html {
     border: 0;
     min-height: 52px;
   }
-  .first {
-    min-height: 460px;
-  }
   .reach dl {
     grid-template-columns: minmax(0, 1fr);
     margin-top: 28px;
   }
   .reach dl > div {
+    grid-template-columns: 7em minmax(0, 1fr);
     padding: 16px 0 20px;
   }
   .reach dl > div:before {

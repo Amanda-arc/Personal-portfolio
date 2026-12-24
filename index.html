@@ -29,7 +29,6 @@
     <script defer="" src="assets/js/viewer.js"></script>
     <link href="assets/css/11-portfolio.css" rel="stylesheet" />
     <link href="assets/css/12-motion.css" rel="stylesheet" />
-    <script src="assets/js/transition.js"></script>
     <script defer="" src="assets/js/motion.js"></script>
     <script src="assets/js/menu.js"></script>
   </head>
@@ -58,49 +57,80 @@
       </nav>
     </header>
     <main id="main">
-      <div class="first">
-        <section class="hero">
-          <div class="words">
-            <h1>Architecture,<br /><em>Material &amp; Memory.</em></h1>
-            <p>An architect exploring space, craftsmanship and the narratives of the built environment.</p>
-            <a class="button" href="projects/index.html">View all projects</a>
-          </div>
-          <div class="arch window">
-            <img
-              alt="Drawing of a courtyard seen through a concrete portal, with trees and a terracotta wall"
-              decoding="async"
-              height="966"
-              loading="eager"
-              src="assets/img/home/hero.webp"
-              width="700"
-            />
-          </div>
-        </section>
-        <section class="band">
-          <h2>Fields of work</h2>
-          <ul class="fields">
-            <li>
-              <a href="projects/index.html#architecture"
-                ><h3>Architecture</h3>
-                <p>Construction documentation, planning review reports and project coordination.</p></a
-              >
-            </li>
-            <li>
-              <a href="projects/index.html#conservation"
-                ><h3>Conservation Architecture</h3>
-                <p>On-site surveys, point-cloud scanning, decay mapping and adaptive reuse.</p></a
-              >
-            </li>
-            <li>
-              <a href="projects/index.html#model-making"
-                ><h3>Model Making</h3>
-                <p>Study, presentation and urban models in wood, cardboard and greyboard.</p></a
-              >
-            </li>
-          </ul>
-        </section>
-      </div>
+      <section class="hero">
+        <div class="words">
+          <h1>Architecture,<br /><em>Material &amp; Memory.</em></h1>
+          <p>An architect exploring space, craftsmanship and the narratives of the built environment.</p>
+          <a class="button" href="projects/index.html">View all projects</a>
+        </div>
+        <div class="arch window">
+          <img
+            alt="Drawing of a courtyard seen through a concrete portal, with trees and a terracotta wall"
+            decoding="async"
+            height="966"
+            loading="eager"
+            src="assets/img/home/hero.webp"
+            width="700"
+          />
+        </div>
+      </section>
+      <section class="band sand fields">
+        <h2>Fields of work</h2>
+        <ul>
+          <li>
+            <a href="projects/index.html#architecture">
+              <h3>Architecture</h3>
+              <p>Construction documentation, planning review reports and project coordination.</p>
+              <div class="arch">
+                <img alt="" decoding="async" height="897" loading="lazy" src="assets/img/communitas/cover.webp" width="700" />
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="projects/index.html#conservation">
+              <h3>Conservation Architecture</h3>
+              <p>On-site surveys, point-cloud scanning, decay mapping and adaptive reuse.</p>
+              <div class="arch">
+                <img alt="" decoding="async" height="832" loading="lazy" src="assets/img/melegnano-castle/cover-700.webp" width="700" />
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="projects/index.html#model-making">
+              <h3>Model Making</h3>
+              <p>Study, presentation and urban models in wood, cardboard and greyboard.</p>
+              <div class="arch">
+                <img alt="" decoding="async" height="935" loading="lazy" src="assets/img/academic-models/sharing-front.webp" width="1400" />
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="band teaser">
+        <p class="big">I am an architect based in Milan, trained in Taiwan, Austria and Italy.</p>
+        <div>
+          <p>
+            I believe every building carries stories: of the people who made it, lived in it and changed it over time.
+            To me, architectural space is a container for those stories, and my role is to be the storyteller who brings
+            them to the surface.
+          </p>
+          <a class="button" href="about/index.html">About</a>
+        </div>
+      </section>
     </main>
+    <footer class="band foot">
+      <div>
+        <p class="ask">Write to me</p>
+        <p class="address"><a href="mailto:aty084@gmail.com">aty084@gmail.com</a></p>
+      </div>
+      <ul>
+        <li><a href="projects/index.html">Projects</a></li>
+        <li><a href="about/index.html">About</a></li>
+        <li><a href="contact/index.html">Contact</a></li>
+        <li><a href="https://www.linkedin.com/in/shuhsuan-arch/">LinkedIn</a></li>
+      </ul>
+      <p class="note">Shu-Hsuan Chang. Based in Milan, Italy</p>
+    </footer>
     <dialog aria-label="Enlarge" class="viewer">
       <button data-close="" type="button">Close</button>
       <div class="stage"><img alt="" /></div>
