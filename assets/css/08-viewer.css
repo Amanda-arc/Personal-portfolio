@@ -1,0 +1,38 @@
+/* Image viewer (dialog) */
+.viewer {
+  background: #fff;
+  border: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+}
+.viewer img {
+  object-fit: contain;
+  cursor: zoom-in;
+  width: 100%;
+  height: 100%;
+}
+.viewer.full img {
+  cursor: zoom-out;
+  width: max(2400px, 100vw);
+  max-width: none;
+  height: auto;
+}
+.viewer button {
+  z-index: 1;
+  min-height: 44px;
+  font: inherit;
+  color: #fff;
+  background: var(--terra);
+  cursor: pointer;
+  border: 0;
+  padding: 0 18px;
+  font-size: 15px;
+  position: fixed;
+  top: 12px;
+  right: 16px;
+}

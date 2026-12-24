@@ -1,0 +1,35 @@
+/* Projects index filters */
+.filters {
+  gap: 12px;
+  margin: 32px 0 44px;
+  display: grid;
+}
+.filters div {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  display: flex;
+}
+.filters span {
+  color: var(--soft);
+  flex: 0 0 7.5em;
+  font-size: 15px;
+}
+.filters button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: 0 0;
+  border: 1px solid #0000;
+  border-radius: 99px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+.filters button:hover {
+  border-color: var(--rule);
+}
+.filters [aria-pressed="true"] {
+  background: var(--terra);
+  color: #fff;
+}

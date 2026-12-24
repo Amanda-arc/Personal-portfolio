@@ -1,0 +1,94 @@
+/* Previous / next, back link, dropdown menu and footer */
+.who {
+  align-items: center;
+  gap: 20px;
+  display: flex;
+  position: relative;
+}
+@media (width>=1280px) {
+  .back {
+    white-space: nowrap;
+    position: absolute;
+    right: calc(100% + 18px);
+  }
+}
+.back {
+  color: var(--terra);
+  font-size: 15px;
+  text-decoration: none;
+}
+.back:before {
+  content: "←";
+  margin-right: 6px;
+}
+.back:hover {
+  text-decoration: underline;
+}
+.item {
+  position: relative;
+}
+.menu {
+  display: none;
+}
+@media (hover: hover) and (width>=761px) {
+  header.band {
+    z-index: 3;
+    background: var(--ivory);
+    position: sticky;
+    top: 0;
+  }
+  .menu {
+    background: var(--ivory);
+    border: 1px solid var(--rule);
+    visibility: hidden;
+    opacity: 0;
+    width: max-content;
+    max-width: 340px;
+    padding: 8px 0;
+    transition: opacity 0.15s;
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: -20px;
+  }
+  .item:is(:hover, :focus-within) .menu {
+    visibility: visible;
+    opacity: 1;
+  }
+  .menu a {
+    text-transform: none;
+    min-height: 38px;
+    padding: 0 20px;
+    display: flex;
+  }
+  .menu a:hover {
+    background: var(--sand);
+    text-decoration: none;
+  }
+}
+.words .mail {
+  font: 350 clamp(24px, 2.9vw, 36px)/1.4 var(--sans);
+  font-variant-numeric: lining-nums;
+  overflow-wrap: anywhere;
+  max-width: none;
+}
+.mail a {
+  text-decoration-color: var(--terra);
+}
+footer {
+  background: var(--night);
+  color: #f3eadb;
+}
+footer.band {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 40px;
+  padding-block: 44px;
+  display: flex;
+}
+.note {
+  color: #cfc3ae;
+  flex-basis: 100%;
+  font-size: 14px;
+}

@@ -1,0 +1,87 @@
+/* Home page: fields of work, full-height layout */
+.fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 36px;
+  display: grid;
+}
+.fields a {
+  border-top: 1px solid var(--ink);
+  height: 100%;
+  padding-top: 20px;
+  text-decoration: none;
+  display: block;
+}
+.fields p {
+  margin-top: 10px;
+}
+.home {
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 560px;
+  display: flex;
+}
+.home main {
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.home .hero {
+  background: linear-gradient(90deg, var(--ivory) 80%, var(--sand) 80%);
+  flex: 1;
+  align-items: stretch;
+  min-height: 0;
+}
+.home .window {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin-top: 28px;
+  position: relative;
+}
+.home .window > * {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+}
+.home main > .band {
+  padding-block: 26px 32px;
+}
+.home h2 {
+  font-size: 20px;
+}
+.home .fields {
+  margin-top: 12px;
+}
+.home .fields a {
+  border-top: 4px solid var(--terra);
+  background: var(--tile);
+  padding: 14px 18px 16px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.home .fields h3 {
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 500;
+  display: flex;
+}
+.home .fields h3:after {
+  content: "→";
+  color: var(--terra);
+}
+.home .fields p {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.home .fields a:is(:hover, :focus-visible) {
+  background: var(--terra);
+  color: #fff;
+}
+.home .fields a:is(:hover, :focus-visible) h3,
+.home .fields a:is(:hover, :focus-visible) h3:after {
+  color: inherit;
+}

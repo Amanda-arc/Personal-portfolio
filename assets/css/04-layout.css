@@ -1,0 +1,141 @@
+/* Arch motif, header, navigation and hero */
+.arch {
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+}
+header.band {
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 32px;
+  padding-block: 14px;
+  display: flex;
+}
+.name {
+  font-size: 25px;
+  text-decoration: none;
+}
+header a {
+  align-items: center;
+  min-height: 44px;
+  display: inline-flex;
+}
+nav {
+  flex-wrap: wrap;
+  gap: 0 26px;
+  display: flex;
+}
+nav a {
+  text-transform: uppercase;
+  font-size: 15px;
+  text-decoration: none;
+}
+nav a:hover,
+nav [aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--terra);
+  text-decoration-thickness: 2px;
+}
+nav .lang {
+  color: var(--terra);
+  text-transform: none;
+}
+.hero {
+  background: linear-gradient(90deg, var(--ivory) 74%, var(--sand) 74%);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  padding-left: max(20px, 5vw, 50vw - 540px);
+  display: grid;
+}
+.words {
+  align-self: center;
+  padding: 48px 40px 48px 0;
+}
+.words > * + * {
+  margin-top: 22px;
+}
+.words p {
+  max-width: 30em;
+  font-size: 17px;
+}
+.window {
+  height: clamp(300px, 54vh, 520px);
+  margin: 40px 14% 0 0;
+}
+.window > * {
+  object-fit: cover;
+  height: 100%;
+}
+.project h1 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.project .window {
+  aspect-ratio: 4/5;
+  justify-self: end;
+  width: auto;
+  height: clamp(260px, 44vh, 400px);
+  margin: 36px 0 0;
+}
+.project {
+  padding-right: max(20px, 5vw, 50vw - 540px);
+}
+.project .words {
+  padding-block: 32px;
+}
+.words .soft {
+  text-decoration: none;
+}
+.words .soft:hover {
+  text-decoration: underline;
+}
+.button {
+  border: 1px solid var(--terra);
+  min-height: 48px;
+  color: var(--terra);
+  align-items: center;
+  padding: 0 24px;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+}
+.button:hover {
+  background: var(--terra);
+  color: #fff;
+}
+h2 + .grid {
+  margin-top: 36px;
+}
+.grid {
+  gap: 36px 28px;
+  display: grid;
+}
+.three {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.index main .band {
+  padding-inline: max(20px, 5vw, 50vw - 640px);
+}
+.card {
+  text-decoration: none;
+}
+.pic {
+  aspect-ratio: 4/5;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.pic > * {
+  object-fit: cover;
+  height: 100%;
+  transition: transform 0.6s;
+}
+.card:hover .pic > * {
+  transform: scale(1.03);
+}
+.card:hover h3,
+.fields a:hover h3 {
+  color: var(--terra);
+}
+.card p {
+  font-size: 15px;
+}
