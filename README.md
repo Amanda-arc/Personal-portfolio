@@ -1,6 +1,6 @@
 # Shu-Hsuan Chang: architecture portfolio
 
-Static, bilingual (English / Traditional Chinese) portfolio. Plain HTML, CSS and JavaScript: no build step, no dependencies.
+Static, trilingual (English / Italian / Traditional Chinese) portfolio. Plain HTML, CSS and JavaScript: no build step, no dependencies.
 
 ## Run
 
@@ -17,6 +17,7 @@ All links are relative, so the site also works from a sub-folder.
     projects/<project>/         One page per project (8)
     about/  contact/
     404.html                    Error page for GitHub Pages
+    it/                         Same tree in Italian
     zh/                         Same tree in Traditional Chinese
     assets/css/                 01-fonts to 12-motion; load order matters
     assets/js/viewer.js         Image viewer: previous / next, captions, swipe
@@ -32,8 +33,8 @@ All links are relative, so the site also works from a sub-folder.
 ## Editing
 
 - Colours and fonts: `assets/css/02-tokens.css`.
-- The header, menu and footer are repeated in each page: apply changes to all 24 files.
-- Add a project: copy a project folder in `projects/` and `zh/projects/`, then update the menu, the project index, and the "All projects" strip and next-project links of the project pages.
+- The header, menu and footer are repeated in each page: apply changes to all 36 files.
+- Add a project: copy a project folder in `projects/`, `it/projects/` and `zh/projects/`, then update the menu, the project index, and the "All projects" strip and next-project links of the project pages.
 - `name-700.webp` is the 700 px version of `name.webp`, used on small screens: update both.
 
 ## Before publishing

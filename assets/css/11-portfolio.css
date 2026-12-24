@@ -306,6 +306,7 @@ html {
   text-decoration: none;
 }
 .every [aria-current] img {
+  border-radius: 50% 50% 0 0 / 66.7% 66.7% 0 0;
   outline: 3px solid var(--terra);
   outline-offset: 3px;
 }
@@ -452,9 +453,10 @@ html {
     text-transform: none;
     min-height: 44px;
   }
-  header nav.open .lang {
-    border: 0;
-    min-height: 52px;
+  header nav.open .langs {
+    width: max-content;
+    margin-top: 18px;
+    border: 1px solid var(--terra);
   }
   .reach dl {
     grid-template-columns: minmax(0, 1fr);
@@ -536,6 +538,18 @@ html {
   }
 }
 @media (761px<=width<=1100px) {
+  .reach dl > div {
+    display: block;
+  }
+  header.band {
+    gap: 0 16px;
+  }
+  nav {
+    gap: 0 16px;
+  }
+  header .name {
+    font-size: 21px;
+  }
   .every ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

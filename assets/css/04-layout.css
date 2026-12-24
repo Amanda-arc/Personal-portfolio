@@ -37,9 +37,61 @@ nav [aria-current] {
   text-decoration-color: var(--terra);
   text-decoration-thickness: 2px;
 }
-nav .lang {
+/* Language switch: the filled part slides to the language under the pointer */
+.langs {
+  --at: 0;
+  position: relative;
+  align-self: center;
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  border: 1px solid var(--terra);
+  border-radius: 99px;
+  isolation: isolate;
+}
+.langs::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px auto 2px 2px;
+  width: 42px;
+  border-radius: 99px;
+  background: var(--terra);
+  transform: translateX(calc(var(--at) * 46px));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.langs:has(:nth-child(2)[aria-current]) {
+  --at: 1;
+}
+.langs:has(:nth-child(3)[aria-current]) {
+  --at: 2;
+}
+.langs:has(:nth-child(1):is(:hover, :focus-visible)) {
+  --at: 0;
+}
+.langs:has(:nth-child(2):is(:hover, :focus-visible)) {
+  --at: 1;
+}
+.langs:has(:nth-child(3):is(:hover, :focus-visible)) {
+  --at: 2;
+}
+.langs a {
+  position: relative;
+  justify-content: center;
+  min-height: 32px;
+  font-size: 14px;
   color: var(--terra);
-  text-transform: none;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+/* Taller touch area than the visible pill */
+.langs a::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+}
+.langs:not(:has(a:is(:hover, :focus-visible))) [aria-current],
+.langs a:is(:hover, :focus-visible) {
+  color: #fff;
 }
 .hero {
   background: linear-gradient(90deg, var(--ivory) 74%, var(--sand) 74%);

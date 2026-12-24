@@ -138,8 +138,8 @@ header.band {
 :root .index main h1,
 :root .bio h1,
 :root .reach h1 {
-  font-size: clamp(44px, 9vw, 148px);
-  line-height: 1.04;
+  font-size: clamp(38px, 5.4vw, 80px);
+  line-height: 1.1;
   letter-spacing: -0.035em;
 }
 :root .part > h2 {
@@ -235,6 +235,14 @@ header.band {
 :root :is(.fields a, .upnext):is(:hover, :focus-visible) .arch img,
 :root .card:hover .pic > * {
   transform: scale(1.04);
+}
+/* Projects page: the picture under the pointer takes the shape of the arch */
+.card .pic {
+  clip-path: inset(0 round 0 0 0 0);
+  transition: clip-path 0.7s var(--ease);
+}
+.card:is(:hover, :focus-visible) .pic {
+  clip-path: inset(0 round 50% 50% 0 0);
 }
 :root :is(#nav .item > a, .foot li a, .out) {
   text-decoration: none;
