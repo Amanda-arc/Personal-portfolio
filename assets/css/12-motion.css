@@ -1,0 +1,274 @@
+/* Motion and scale: page changes, opening of each page, hover effects, project list view.
+   Uses the colours and fonts of 02-tokens.css. ":root" in the selectors makes them win over earlier files. */
+:root {
+  --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
+  --swing: cubic-bezier(0.75, 0, 0.2, 1);
+}
+
+/* Page change: an arch covers the old page and lifts from the new one (assets/js/transition.js) */
+:root:is(.leaving, .arriving)::before {
+  content: "";
+  position: fixed;
+  z-index: 50;
+  inset: 0 -12vw auto;
+  height: 150vh;
+  background: #f1e8db;
+  border-radius: 50% 50% 0 0 / 34vh 34vh 0 0;
+  box-shadow: 0 -14px 0 #a9573a;
+  pointer-events: none;
+}
+:root.leaving::before {
+  animation: cover 0.5s var(--swing) both;
+}
+:root.arriving::before {
+  animation: uncover 0.6s var(--swing) both;
+}
+@keyframes cover {
+  from {
+    transform: translateY(105vh);
+  }
+  to {
+    transform: translateY(-36vh);
+  }
+}
+@keyframes uncover {
+  from {
+    transform: translateY(-36vh);
+  }
+  to {
+    transform: translateY(-160vh);
+    visibility: hidden;
+  }
+}
+
+/* Opening of a page: title words rise, texts lift, the arch opens (assets/js/motion.js splits the title) */
+.w {
+  display: inline-block;
+  clip-path: inset(-0.15em -0.15em -0.22em -0.05em);
+}
+.w > span {
+  display: inline-block;
+  animation: rise 0.9s calc(var(--i) * 60ms + 0.1s) var(--ease) backwards;
+}
+.words > :not(h1),
+.bio p,
+.reach > :not(h1) {
+  animation: lift 0.8s 0.5s var(--ease) backwards;
+}
+.hero {
+  animation: sand 1.2s var(--swing) backwards;
+}
+.hero .window,
+.bio .arch {
+  animation: arch 1.1s 0.3s var(--swing) backwards;
+}
+.fields li {
+  animation: lift 0.8s 0.8s var(--ease) backwards;
+}
+@keyframes rise {
+  from {
+    transform: translateY(145%);
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes arch {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+@keyframes sand {
+  from {
+    background-size: 100% 100%;
+  }
+}
+
+/* Scrolling: one quiet fade for each section, the same everywhere */
+.part,
+.sections + .cols,
+.upnext,
+.every {
+  transition: opacity 0.7s ease-out;
+}
+.wait {
+  opacity: 0;
+}
+
+/* Scale: the same type, larger where it leads */
+:root .hero h1 {
+  font-size: clamp(40px, 5vw, 84px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+:root .project.large h1 {
+  font-size: clamp(38px, 5vw, 84px);
+  line-height: 1.06;
+}
+:root .index main h1,
+:root .bio h1,
+:root .reach h1 {
+  font-size: clamp(44px, 9vw, 148px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+:root .part > h2 {
+  font-size: clamp(28px, 4vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+:root .part h2 span {
+  letter-spacing: 0;
+}
+:root .big {
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.35;
+}
+:root .upnext .title {
+  font-size: clamp(38px, 6.4vw, 104px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+:root:lang(zh-Hant) :is(h1, h2, .title) {
+  letter-spacing: 0;
+}
+
+/* Hero: the sand field is a background that can change size */
+:root .hero {
+  background: linear-gradient(var(--sand), var(--sand)) 100% 0 / var(--field, 20%) 100% no-repeat var(--ivory);
+}
+:root .project.large {
+  --field: 30%;
+}
+
+/* Hover: lines draw themselves, blocks fill from below */
+:root :is(.home .fields a, .button, .upnext) {
+  background: linear-gradient(var(--terra), var(--terra)) 0 100% / 100% 0 no-repeat var(--fill, transparent);
+  transition:
+    background-size 0.55s var(--ease),
+    color 0.25s;
+}
+:root .home .fields a {
+  --fill: var(--tile);
+}
+:root .upnext {
+  --fill: var(--sand);
+  transition:
+    background-size 0.55s var(--ease),
+    color 0.25s,
+    opacity 0.7s ease-out;
+}
+:root :is(.home .fields a, .button, .upnext):is(:hover, :focus-visible) {
+  background-size: 100% 100%;
+  color: #fff;
+}
+.fields h3::after,
+.upnext .title span {
+  transition: transform 0.5s var(--ease);
+}
+.fields a:is(:hover, :focus-visible) h3::after {
+  transform: translateX(8px) scaleX(1.5);
+}
+.upnext .title span {
+  display: inline-block;
+}
+.upnext:is(:hover, :focus-visible) .title span {
+  transform: translateX(0.3em);
+}
+:root :is(#nav .item > a, .foot li a, .out) {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 14px) / 0 1px no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+:root #nav .item > a {
+  background-image: linear-gradient(var(--terra), var(--terra));
+}
+:root :is(#nav .item > a, .foot li a, .out):is(:hover, [aria-current]) {
+  background-size: 100% 1px;
+}
+
+/* Projects: list view and the picture that follows the pointer (assets/js/filters.js) */
+.mosaic.list {
+  display: block;
+  border-bottom: 1px solid var(--rule);
+}
+.list .card:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: baseline;
+  gap: 4px 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+:root .mosaic.list h3 {
+  font-size: clamp(26px, 3.6vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+:root .list .pic {
+  display: none;
+}
+.peek {
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  top: 0;
+  width: 240px;
+  height: 310px;
+  margin: -170px 0 0 -120px;
+  pointer-events: none;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.45s var(--ease);
+}
+.peek.on {
+  clip-path: inset(0);
+}
+.peek img {
+  height: 100%;
+  object-fit: cover;
+}
+@media (hover: hover) {
+  .list:hover .card:not(:hover) {
+    opacity: 0.45;
+  }
+}
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.15, 1);
+}
+
+@media (width<=760px) {
+  :root .hero {
+    background: linear-gradient(var(--sand), var(--sand)) 0 100% / 100% 32% no-repeat var(--ivory);
+  }
+  :root .hero h1 {
+    font-size: clamp(36px, 10.4vw, 60px);
+  }
+  .list .card:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    gap: 0 16px;
+  }
+  .list .card > * {
+    grid-column: 1;
+  }
+  :root .list .card .pic {
+    display: block;
+    grid-area: 1 / 2 / 4 / 3;
+    width: 76px;
+    height: 96px;
+    margin: 0;
+    border-radius: 999px 999px 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root *,
+  :root *::before,
+  :root *::after,
+  :root::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

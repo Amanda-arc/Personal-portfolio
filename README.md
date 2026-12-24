@@ -18,11 +18,13 @@ All links are relative, so the site also works from a sub-folder.
     about/  contact/
     404.html                    Error page for GitHub Pages
     zh/                         Same tree in Traditional Chinese
-    assets/css/                 01-fonts to 11-portfolio; load order matters
+    assets/css/                 01-fonts to 12-motion; load order matters
     assets/js/viewer.js         Image viewer: previous / next, captions, swipe
     assets/js/menu.js           Small-screen menu
     assets/js/sections.js       Current-section highlight (project pages)
-    assets/js/filters.js        Project filters (project index only)
+    assets/js/filters.js        Project filters and list view (project index only)
+    assets/js/transition.js     Arch between two pages
+    assets/js/motion.js         Opening title, one fade per section
     assets/js/back.js           "Back" link (all pages except home)
     assets/img/<project>/       Images, grouped by project
     assets/img/thumbs/          Thumbnails of the "All projects" strip
@@ -31,7 +33,7 @@ All links are relative, so the site also works from a sub-folder.
 ## Editing
 
 - Colours and fonts: `assets/css/02-tokens.css`.
-- The header, menu and footer are repeated in each page: apply changes to all 24 files. Exceptions: the home pages have no footer, and the contact pages have their own.
+- The header, menu and footer are repeated in each page: apply changes to all 24 files. Exception: the home pages have no footer.
 - Add a project: copy a project folder in `projects/` and `zh/projects/`, then update the menu, the project index, and the "All projects" strip and next-project links of the project pages.
 - `name-700.webp` is the 700 px version of `name.webp`, used on small screens: update both.
 
