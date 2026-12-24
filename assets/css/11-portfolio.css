@@ -1,4 +1,4 @@
-/* Home features, project mosaic, project pages, project-to-project navigation, viewer, footer, phone menu */
+/* Home height, contact page, project mosaic, project pages, project-to-project navigation, viewer, footer, phone menu */
 :root {
   --head: 73px;
   --side: max(20px, 5vw, 50vw - 640px);
@@ -32,72 +32,85 @@ html {
   height: calc(100dvh - var(--head));
   min-height: 560px;
 }
-.featured {
-  padding-bottom: clamp(40px, 6vw, 88px);
+.home .first > .band {
+  padding-block: 26px 32px;
 }
-.home .featured .top {
+
+/* Contact */
+.contact {
+  --ivory: #f1e8db;
+  --sand: #e6d9c6;
+  --rule: #cbb99e;
+  --terra: #964a30;
+  --soft: #65584b;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px 24px;
-  padding-block: clamp(48px, 6vw, 88px) 28px;
+  flex-direction: column;
+  min-height: 100dvh;
 }
-.home .featured h2 {
-  font-size: clamp(28px, 3vw, 40px);
+.contact main {
+  flex: 1;
 }
-.featured .top a {
-  color: var(--terra);
+.contact .label {
+  color: var(--soft);
+  font-size: 15px;
+  text-transform: uppercase;
 }
-.feature {
+.contact h1 {
+  margin: 8px 0 14px;
+}
+.contact .lead {
+  max-width: 44em;
+  color: var(--soft);
+  font-size: 17px;
+}
+.reach dl {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-  align-items: end;
-  gap: clamp(24px, 4vw, 64px);
-  padding: clamp(24px, 3vw, 40px) var(--text) clamp(24px, 3vw, 40px) var(--side);
-  text-decoration: none;
-  background: linear-gradient(90deg, var(--sand) 34%, var(--ivory) 34%);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  margin-top: 40px;
 }
-.feature + .feature {
-  margin-top: clamp(24px, 4vw, 56px);
+.reach dl > div {
+  display: block;
+  padding: 24px 0 32px;
+  position: relative;
 }
-.feature:nth-of-type(odd) {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-  padding-inline: var(--text) var(--side);
-  background: linear-gradient(90deg, var(--ivory) 66%, var(--sand) 66%);
+/* One line across both columns */
+.reach dl > div:nth-child(odd):before {
+  content: "";
+  position: absolute;
+  inset: -1px calc(-100% - 48px) auto 0;
+  border-top: 1px solid var(--rule);
 }
-.feature:nth-of-type(odd) .shot {
-  order: 2;
+.reach dl > div {
+  border: 0;
 }
-.shot {
-  aspect-ratio: 16/9;
-  overflow: hidden;
+.reach dd {
+  font-size: 17px;
 }
-.shot img {
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s;
+.reach .large {
+  font-size: clamp(20px, 2vw, 25px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
-.feature:hover img {
-  transform: scale(1.02);
-}
-.feature .text {
-  border-top: 4px solid var(--terra);
-  padding: 18px 0 8px;
-}
-.feature h3 {
-  font-size: clamp(24px, 2.4vw, 34px);
-  line-height: 1.25;
-  margin: 4px 0 10px;
-}
-.feature:hover h3 {
-  color: var(--terra);
-}
-.feature .soft {
+.reach dd.soft {
   font-size: 15px;
 }
-.feature p + .soft {
-  margin-top: 12px;
+.contact .out {
+  text-decoration: none;
+}
+.contact .out:after {
+  content: " ↗";
+}
+.contact .out:hover {
+  color: var(--terra);
+  text-decoration: underline;
+}
+.contact footer.band {
+  background: none;
+  color: var(--soft);
+  border-top: 1px solid var(--rule);
+  padding: 20px 0 28px;
+  margin-inline: var(--text);
 }
 
 /* Projects index */
@@ -469,31 +482,20 @@ html {
     min-height: 52px;
   }
   .first {
-    height: auto;
-    min-height: 0;
+    min-height: 460px;
   }
-  .home .first .window {
-    aspect-ratio: 4/4.4;
-    margin: 20px 16% 0;
-  }
-  .home .first .button {
-    display: inline-flex;
-  }
-  .home .first > .band {
-    padding-block: 24px;
-  }
-  .feature,
-  .feature:nth-of-type(odd) {
+  .reach dl {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding: 24px 20px;
-    background: linear-gradient(var(--sand) 120px, var(--ivory) 120px);
+    margin-top: 28px;
   }
-  .feature:nth-of-type(odd) .shot {
-    order: 0;
+  .reach dl > div {
+    padding: 16px 0 20px;
   }
-  .shot {
-    aspect-ratio: 4/3;
+  .reach dl > div:before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto !important;
+    border-top: 1px solid var(--rule);
   }
   .mosaic {
     grid-template-columns: minmax(0, 1fr);
@@ -564,7 +566,6 @@ html {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shot img,
   .upnext {
     transition: none;
   }

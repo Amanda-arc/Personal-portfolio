@@ -31,7 +31,7 @@ All links are relative, so the site also works from a sub-folder.
 ## Editing
 
 - Colours and fonts: `assets/css/02-tokens.css`.
-- The header, menu and footer are repeated in each page: apply changes to all 24 files.
+- The header, menu and footer are repeated in each page: apply changes to all 24 files. Exceptions: the home pages have no footer, and the contact pages have their own.
 - Add a project: copy a project folder in `projects/` and `zh/projects/`, then update the menu, the project index, and the "All projects" strip and next-project links of the project pages.
 - `name-700.webp` is the 700 px version of `name.webp`, used on small screens: update both.
 
